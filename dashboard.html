@@ -102,6 +102,28 @@
       flex-wrap: wrap;
     }
 
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      height: 38px;
+      padding: 0 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .nav-link-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
     .btn-refresh {
       height: 38px;
       padding: 0 0.9rem;
@@ -519,12 +541,13 @@
   <div class="container">
     <header class="header">
       <div class="header-title">
-        <h1>Dashboard — Catalogo IoLeggoPerchè Spadafora</h1>
+        <h1>Dashboard - Catalogo Io Leggo Perché - Spadafora</h1>
         <p>Analisi su volumi distinti, case editrici, generi sovrapposti e qualità dei dati</p>
       </div>
 
       <div class="header-actions">
         <button type="button" class="btn-refresh" id="refreshBtn">↻ Aggiorna dati</button>
+        <a href="./index.html" class="nav-link-btn">📚 Catalogo</a>
         <button type="button" class="theme-switch" id="themeToggleBtn" aria-label="Cambia tema">
           <span id="themeIcon">☀️</span>
           <span class="switch-track"><span class="switch-thumb"></span></span>
@@ -545,6 +568,7 @@
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5mySZL0nMZUuCYb3Wj9mD-UkxLRWuHueZjh9AE6ZMfjHDIyzgpoUaYh-S_yGCSKbR/exec";
+    const CACHE_KEY = "catalogo_spadafora_cache_v1";
 
     const BADGE_PALETTE = [
       { light: { bg: "#eff6ff", fg: "#1d4ed8", bd: "#bfdbfe" }, dark: { bg: "#172554", fg: "#93c5fd", bd: "#1e40af" } },
@@ -586,7 +610,7 @@
     });
 
     refreshBtn.addEventListener("click", () => {
-      loadAndRender();
+      loadAndRender(true);
     });
 
     function getBadgeStyle(genere) {
@@ -614,7 +638,45 @@
       return `${((part / total) * 100).toFixed(1)}%`;
     }
 
-    async function loadAndRender() {
+    function readCachedBooks() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) return null;
+        return parsed.map((item, idx) => ({
+          _rowIndex: item._rowIndex ?? idx + 2,
+          id: item.id,
+          autore: String(item.autore ?? "").trim(),
+          titolo: String(item.titolo ?? "").trim(),
+          casa_editrice: String(item.casa_editrice ?? "").trim(),
+          generi: Array.isArray(item.generi)
+            ? item.generi.map((g) => String(g).trim()).filter(Boolean)
+            : String(item.generi ?? "").split(",").map((g) => g.trim()).filter(Boolean)
+        }));
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function writeCachedBooks(books) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(books));
+      } catch (_) {
+        // Ignora se localStorage non è disponibile o è pieno
+      }
+    }
+
+    async function loadAndRender(forceRefresh = false) {
+      if (!forceRefresh) {
+        const fromCache = readCachedBooks();
+        if (fromCache) {
+          cachedBooks = fromCache;
+          renderDashboard(cachedBooks);
+          return;
+        }
+      }
+
       mainContent.innerHTML = `
         <div class="panel">
           <div class="loading-box">
@@ -642,6 +704,7 @@
             : String(item.generi ?? "").split(",").map((g) => g.trim()).filter(Boolean)
         }));
 
+        writeCachedBooks(cachedBooks);
         renderDashboard(cachedBooks);
       } catch (err) {
         mainContent.innerHTML = `
