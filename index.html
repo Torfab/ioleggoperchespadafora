@@ -277,6 +277,47 @@
       color: var(--text);
     }
 
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      height: 38px;
+      padding: 0 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .nav-link-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-refresh {
+      height: 38px;
+      padding: 0 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .btn-refresh:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
     .btn-reset {
       height: 42px;
       padding: 0 1rem;
@@ -669,7 +710,7 @@
   <div class="container">
     <header class="header">
       <div class="header-title">
-        <h1>Catalogo IoLeggoPerchè — Spadafora</h1>
+        <h1>Catalogo - Io Leggo Perché - Spadafora</h1>
         <p>Esplora i libri per titolo, autore, casa editrice e genere</p>
       </div>
 
@@ -677,7 +718,10 @@
         <div class="stats-pill" id="statsPill">
           Caricamento...
         </div>
-
+        <button type="button" class="btn-refresh" id="refreshBtn" title="Scarica nuovamente i dati dal foglio">
+          ↻ Aggiorna dati
+        </button>
+        <a href="dashboard.html" class="nav-link-btn">📊 Dashboard</a>
         <button type="button" class="theme-switch" id="themeToggleBtn" aria-label="Cambia tema chiaro o scuro">
           <span id="themeIcon">☀️</span>
           <span class="switch-track"><span class="switch-thumb"></span></span>
@@ -812,6 +856,7 @@
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5mySZL0nMZUuCYb3Wj9mD-UkxLRWuHueZjh9AE6ZMfjHDIyzgpoUaYh-S_yGCSKbR/exec";
+    const CACHE_KEY = "catalogo_spadafora_cache_v1";
 
     // Palette doppia (Giorno / Notte) così ogni genere mantiene il suo colore riconoscibile in entrambi i temi
     const BADGE_PALETTE = [
@@ -838,6 +883,26 @@
       return `--badge-bg:${c.bg}; --badge-fg:${c.fg}; --badge-bd:${c.bd};`;
     }
 
+    // Cache locale condivisa con la dashboard
+    function readCachedBooks() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function writeCachedBooks(books) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(books));
+      } catch (_) {
+        // Ignora se localStorage non è disponibile o è pieno
+      }
+    }
+
     // Stato dell'applicazione
     const state = {
       books: [],
@@ -854,6 +919,7 @@
 
     // Riferimenti DOM
     const dom = {
+      refreshBtn: document.getElementById("refreshBtn"),
       themeToggleBtn: document.getElementById("themeToggleBtn"),
       themeIcon: document.getElementById("themeIcon"),
       themeLabel: document.getElementById("themeLabel"),
@@ -916,8 +982,30 @@
         .replace(/'/g, "&#039;");
     }
 
-    // Caricamento dati
-    async function loadCatalog() {
+    function normalizeBooksList(rawBooks) {
+      return rawBooks.map((item) => ({
+        id: item.id,
+        autore: String(item.autore ?? "").trim(),
+        titolo: String(item.titolo ?? "").trim(),
+        casa_editrice: String(item.casa_editrice ?? "").trim(),
+        generi: Array.isArray(item.generi)
+          ? item.generi.map((g) => String(g).trim()).filter(Boolean)
+          : String(item.generi ?? "").split(",").map((g) => g.trim()).filter(Boolean)
+      }));
+    }
+
+    // Caricamento dati: usa localStorage se presente, altrimenti fa la fetch
+    async function loadCatalog(forceRefresh = false) {
+      dom.errorBanner.style.display = "none";
+
+      if (!forceRefresh) {
+        const cached = readCachedBooks();
+        if (cached) {
+          initializeData(cached, false);
+          return;
+        }
+      }
+
       try {
         const response = await fetch(APPS_SCRIPT_URL, {
           method: "GET",
@@ -935,7 +1023,9 @@
         }
 
         const listaLibri = Array.isArray(data) ? data : (data.libri || []);
-        initializeData(listaLibri);
+        const normalized = normalizeBooksList(listaLibri);
+        writeCachedBooks(normalized);
+        initializeData(normalized, false);
       } catch (err) {
         dom.errorBanner.style.display = "block";
         dom.errorBanner.textContent = `Impossibile caricare il catalogo: ${err.message}`;
@@ -950,16 +1040,8 @@
       }
     }
 
-    function initializeData(rawBooks) {
-      state.books = rawBooks.map((item) => ({
-        id: item.id,
-        autore: String(item.autore ?? "").trim(),
-        titolo: String(item.titolo ?? "").trim(),
-        casa_editrice: String(item.casa_editrice ?? "").trim(),
-        generi: Array.isArray(item.generi)
-          ? item.generi.map((g) => String(g).trim()).filter(Boolean)
-          : String(item.generi ?? "").split(",").map((g) => g.trim()).filter(Boolean)
-      }));
+    function initializeData(booksList, alreadyNormalized = true) {
+      state.books = alreadyNormalized ? booksList : normalizeBooksList(booksList);
 
       // Estrae tutti i generi unici ordinati alfabeticamente
       const genresSet = new Set();
@@ -1218,6 +1300,10 @@
     dom.searchInput.addEventListener("input", (e) => {
       state.searchQuery = e.target.value;
       render();
+    });
+
+    dom.refreshBtn.addEventListener("click", () => {
+      loadCatalog(true);
     });
 
     dom.clearSearchBtn.addEventListener("click", () => {
