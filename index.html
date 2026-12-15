@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalogo IoLeggoPerchè - Spadafora</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --row-even: #e9eff6;
+      --row-hover: #dbeafe;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 14px 32px -6px rgba(15, 23, 42, 0.16);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-pill: 9999px;
+      --pub-bg: #f1f5f9;
+      --pub-fg: #334155;
+      --pub-bd: #e2e8f0;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #19243d;
+      --row-even: #1e293b;
+      --row-hover: #293852;
+      --border: #24324d;
+      --border-strong: #334463;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.15);
+      --primary-border: rgba(59, 130, 246, 0.4);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 20px -4px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 16px 36px -6px rgba(0, 0, 0, 0.65);
+      --pub-bg: #1e293b;
+      --pub-fg: #cbd5e1;
+      --pub-bd: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .header-title h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .header-title p {
+      margin: 0.2rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stats-pill strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Switch Night Mode */
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.38rem 0.75rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      user-select: none;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: border-color 0.15s, background-color 0.2s;
+    }
+
+    .theme-switch:hover {
+      border-color: var(--primary);
+    }
+
+    .switch-track {
+      position: relative;
+      width: 38px;
+      height: 20px;
+      background: var(--border-strong);
+      border-radius: var(--radius-pill);
+      transition: background-color 0.2s ease;
+    }
+
+    html.dark .switch-track {
+      background: var(--primary);
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    html.dark .switch-thumb {
+      transform: translateX(18px);
+    }
+
+    /* Pannello Filtri */
+    .filters-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .filters-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr auto;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    @media (max-width: 820px) {
+      .filters-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .field-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 0.85rem;
+      color: var(--text-muted);
+      pointer-events: none;
+      width: 16px;
+      height: 16px;
+    }
+
+    .search-input,
+    .select-input {
+      width: 100%;
+      height: 42px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.92rem;
+      transition: border-color 0.15s, box-shadow 0.15s, background-color 0.2s;
+    }
+
+    .search-input {
+      padding: 0 2.25rem 0 2.45rem;
+    }
+
+    .select-input {
+      padding: 0 0.85rem;
+      cursor: pointer;
+    }
+
+    .search-input:focus,
+    .select-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 0.6rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.25rem 0.4rem;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .clear-search-btn:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .btn-reset {
+      height: 42px;
+      padding: 0 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-reset:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-reset:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Sezione Generi a Scomparsa */
+    .genres-bar {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .genre-dropdown-wrapper {
+      position: relative;
+    }
+
+    .genre-trigger-btn {
+      height: 40px;
+      padding: 0 0.95rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .genre-trigger-btn:hover,
+    .genre-trigger-btn.open {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .genre-count-chip {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.1rem 0.5rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .genre-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(540px, 90vw);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 1rem;
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .genre-popover.open {
+      display: flex;
+    }
+
+    .popover-top {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .popover-search {
+      flex: 1;
+      height: 36px;
+      padding: 0 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .popover-search:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .popover-close-btn {
+      height: 36px;
+      padding: 0 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .popover-close-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .popover-genres-grid {
+      max-height: 250px;
+      overflow-y: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.25rem 0.15rem;
+    }
+
+    .popover-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 0.65rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .popover-footer select {
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 0.2rem 0.45rem;
+      font-size: 0.8rem;
+      color: var(--text);
+      background: var(--surface-subtle);
+      cursor: pointer;
+    }
+
+    /* Tag attivi mostrati inline accanto al pulsante */
+    .active-genres-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    /* Badge Colorati Coerenti (sia in selezione che in tabella) */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      line-height: 1.2;
+      border: 1px solid var(--badge-bd);
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .badge:hover {
+      filter: brightness(0.95);
+      transform: translateY(-1px);
+    }
+
+    html.dark .badge:hover {
+      filter: brightness(1.15);
+    }
+
+    .badge-picker {
+      padding: 0.32rem 0.72rem;
+      font-size: 0.8rem;
+      opacity: 0.88;
+    }
+
+    .badge-picker.selected {
+      opacity: 1;
+      box-shadow: 0 0 0 2px var(--primary);
+      font-weight: 700;
+    }
+
+    .badge-active-chip {
+      padding: 0.28rem 0.65rem;
+      font-size: 0.78rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .badge-table {
+      padding: 0.24rem 0.62rem;
+      font-size: 0.76rem;
+    }
+
+    .badge-table.selected {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .publisher-pill {
+      display: inline-block;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: var(--pub-bg);
+      color: var(--pub-fg);
+      border: 1px solid var(--pub-bd);
+    }
+
+    /* Tabella con righe alternate (Zebra Striping) */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead {
+      background: var(--surface-subtle);
+      border-bottom: 2px solid var(--border);
+    }
+
+    th {
+      padding: 0.85rem 1rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    th.sortable {
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s, background-color 0.15s;
+    }
+
+    th.sortable:hover {
+      color: var(--text);
+      background-color: var(--border);
+    }
+
+    th.sortable.active-sort {
+      color: var(--primary);
+    }
+
+    .th-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .sort-icon {
+      font-size: 0.7rem;
+      opacity: 0.4;
+    }
+
+    th.active-sort .sort-icon {
+      opacity: 1;
+      color: var(--primary);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.12s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--row-even);
+    }
+
+    tbody tr:hover {
+      background-color: var(--row-hover);
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
+      vertical-align: middle;
+    }
+
+    td.col-id {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text-muted);
+      width: 72px;
+    }
+
+    td.col-title {
+      font-weight: 600;
+      color: var(--text);
+      min-width: 220px;
+    }
+
+    td.col-author {
+      color: var(--text);
+      opacity: 0.9;
+      min-width: 170px;
+    }
+
+    td.col-publisher {
+      min-width: 155px;
+    }
+
+    td.col-genres {
+      min-width: 240px;
+    }
+
+    .genres-cell-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    /* Stati caricamento / vuoto / errore */
+    .state-box {
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .error-banner {
+      background: rgba(220, 38, 38, 0.12);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      color: #ef4444;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-title">
+        <h1>Catalogo IoLeggoPerchè — Spadafora</h1>
+        <p>Esplora i libri per titolo, autore, casa editrice e genere</p>
+      </div>
+
+      <div class="header-actions">
+        <div class="stats-pill" id="statsPill">
+          Caricamento...
+        </div>
+
+        <button type="button" class="theme-switch" id="themeToggleBtn" aria-label="Cambia tema chiaro o scuro">
+          <span id="themeIcon">☀️</span>
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span id="themeLabel">Giorno</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="error-banner" id="errorBanner"></div>
+
+    <!-- Pannello Filtri -->
+    <section class="filters-card" aria-label="Filtri catalogo">
+      <div class="filters-top">
+        <!-- Ricerca Titolo / Autore -->
+        <div class="field-group">
+          <label class="field-label" for="searchInput">Cerca per Titolo o Autore</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Es. Calvino, Le città invisibili..."
+              autocomplete="off"
+            />
+            <button type="button" id="clearSearchBtn" class="clear-search-btn" title="Cancella ricerca">✕</button>
+          </div>
+        </div>
+
+        <!-- Filtro Casa Editrice -->
+        <div class="field-group">
+          <label class="field-label" for="publisherSelect">Casa Editrice</label>
+          <select id="publisherSelect" class="select-input">
+            <option value="">Tutte le case editrici</option>
+          </select>
+        </div>
+
+        <!-- Reset -->
+        <button type="button" id="resetFiltersBtn" class="btn-reset" disabled>
+          Reimposta filtri
+        </button>
+      </div>
+
+      <!-- Filtro Multi-Tag Generi a scomparsa -->
+      <div class="genres-bar">
+        <div class="genre-dropdown-wrapper" id="genreDropdownWrapper">
+          <button type="button" class="genre-trigger-btn" id="genreTriggerBtn" aria-expanded="false">
+            <span>Filtra per Generi</span>
+            <span class="genre-count-chip" id="genreCountChip" style="display: none;">0</span>
+            <span style="font-size: 0.72rem; opacity: 0.7;">▼</span>
+          </button>
+
+          <div class="genre-popover" id="genrePopover" role="dialog" aria-label="Seleziona generi">
+            <div class="popover-top">
+              <input
+                type="text"
+                id="genreSearchInput"
+                class="popover-search"
+                placeholder="Cerca tra i generi..."
+                autocomplete="off"
+              />
+              <button type="button" id="closePopoverBtn" class="popover-close-btn">Chiudi</button>
+            </div>
+
+            <div class="popover-genres-grid" id="genrePillsContainer">
+              <!-- Popolato dinamicamente -->
+            </div>
+
+            <div class="popover-footer">
+              <label for="genreMatchMode">Modalità filtro:</label>
+              <select id="genreMatchMode">
+                <option value="OR">Almeno un genere (OR)</option>
+                <option value="AND" selected>Tutti i generi selezionati (AND)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Riepilogo rapido dei badge selezionati (sempre visibili) -->
+        <div class="active-genres-strip" id="activeGenresStrip">
+          <span style="font-size: 0.84rem; color: var(--text-muted);">Nessun genere selezionato</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabella Catalogo -->
+    <section class="table-card">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable active-sort" data-sort="id">
+                <span class="th-inner">
+                  ID <span class="sort-icon" id="sort-icon-id">▲</span>
+                </span>
+              </th>
+              <th class="sortable" data-sort="titolo">
+                <span class="th-inner">
+                  Titolo <span class="sort-icon" id="sort-icon-titolo">⇅</span>
+                </span>
+              </th>
+              <th class="sortable" data-sort="autore">
+                <span class="th-inner">
+                  Autore <span class="sort-icon" id="sort-icon-autore">⇅</span>
+                </span>
+              </th>
+              <th class="sortable" data-sort="casa_editrice">
+                <span class="th-inner">
+                  Casa editrice <span class="sort-icon" id="sort-icon-casa_editrice">⇅</span>
+                </span>
+              </th>
+              <th>Generi</th>
+            </tr>
+          </thead>
+          <tbody id="booksTableBody">
+            <tr>
+              <td colspan="5">
+                <div class="state-box">
+                  <div class="spinner"></div>
+                  <div>Recupero dei libri dal foglio Google...</div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5mySZL0nMZUuCYb3Wj9mD-UkxLRWuHueZjh9AE6ZMfjHDIyzgpoUaYh-S_yGCSKbR/exec";
+
+    // Palette doppia (Giorno / Notte) così ogni genere mantiene il suo colore riconoscibile in entrambi i temi
+    const BADGE_PALETTE = [
+      { light: { bg: "#eff6ff", fg: "#1d4ed8", bd: "#bfdbfe" }, dark: { bg: "#172554", fg: "#93c5fd", bd: "#1e40af" } },
+      { light: { bg: "#f0fdf4", fg: "#15803d", bd: "#bbf7d0" }, dark: { bg: "#052e16", fg: "#86efac", bd: "#166534" } },
+      { light: { bg: "#fefce8", fg: "#a16207", bd: "#fef08a" }, dark: { bg: "#422006", fg: "#fde047", bd: "#854d0e" } },
+      { light: { bg: "#faf5ff", fg: "#7e22ce", bd: "#e9d5ff" }, dark: { bg: "#3b0764", fg: "#d8b4fe", bd: "#6b21a8" } },
+      { light: { bg: "#fff1f2", fg: "#be123c", bd: "#fecdd3" }, dark: { bg: "#4c0519", fg: "#fda4af", bd: "#9f1239" } },
+      { light: { bg: "#f0fdfa", fg: "#0f766e", bd: "#99f6e4" }, dark: { bg: "#042f2e", fg: "#5eead4", bd: "#115e59" } },
+      { light: { bg: "#fff7ed", fg: "#c2410c", bd: "#fed7aa" }, dark: { bg: "#431407", fg: "#fdba74", bd: "#9a3412" } },
+      { light: { bg: "#eef2ff", fg: "#4338ca", bd: "#c7d2fe" }, dark: { bg: "#1e1b4b", fg: "#a5b4fc", bd: "#3730a3" } },
+      { light: { bg: "#fdf4ff", fg: "#a21caf", bd: "#f5d0fe" }, dark: { bg: "#4a044e", fg: "#f0abfc", bd: "#86198f" } },
+      { light: { bg: "#ecfeff", fg: "#0e7490", bd: "#a5f3fc" }, dark: { bg: "#083344", fg: "#67e8f9", bd: "#155e75" } }
+    ];
+
+    function getBadgeStyle(genere) {
+      let hash = 0;
+      for (let i = 0; i < genere.length; i++) {
+        hash = genere.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      const entry = BADGE_PALETTE[Math.abs(hash) % BADGE_PALETTE.length];
+      const isDark = document.documentElement.classList.contains("dark");
+      const c = isDark ? entry.dark : entry.light;
+      return `--badge-bg:${c.bg}; --badge-fg:${c.fg}; --badge-bd:${c.bd};`;
+    }
+
+    // Stato dell'applicazione
+    const state = {
+      books: [],
+      allGenres: [],
+      searchQuery: "",
+      genreSearchQuery: "",
+      selectedPublisher: "",
+      selectedGenres: new Set(),
+      genreMatchMode: "AND",
+      sortColumn: "id",
+      sortDirection: "asc",
+      isGenrePopoverOpen: false
+    };
+
+    // Riferimenti DOM
+    const dom = {
+      themeToggleBtn: document.getElementById("themeToggleBtn"),
+      themeIcon: document.getElementById("themeIcon"),
+      themeLabel: document.getElementById("themeLabel"),
+      statsPill: document.getElementById("statsPill"),
+      errorBanner: document.getElementById("errorBanner"),
+      searchInput: document.getElementById("searchInput"),
+      clearSearchBtn: document.getElementById("clearSearchBtn"),
+      publisherSelect: document.getElementById("publisherSelect"),
+      resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+      genreDropdownWrapper: document.getElementById("genreDropdownWrapper"),
+      genreTriggerBtn: document.getElementById("genreTriggerBtn"),
+      genreCountChip: document.getElementById("genreCountChip"),
+      genrePopover: document.getElementById("genrePopover"),
+      genreSearchInput: document.getElementById("genreSearchInput"),
+      closePopoverBtn: document.getElementById("closePopoverBtn"),
+      genreMatchMode: document.getElementById("genreMatchMode"),
+      genrePillsContainer: document.getElementById("genrePillsContainer"),
+      activeGenresStrip: document.getElementById("activeGenresStrip"),
+      booksTableBody: document.getElementById("booksTableBody"),
+      sortableHeaders: document.querySelectorAll("th.sortable")
+    };
+
+    // Gestione Tema Giorno / Notte
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle("dark", dark);
+      dom.themeIcon.textContent = dark ? "🌙" : "☀️";
+      dom.themeLabel.textContent = dark ? "Notte" : "Giorno";
+      localStorage.setItem("catalogo-theme", dark ? "dark" : "light");
+      if (state.books.length > 0) {
+        renderGenrePicker();
+        renderActiveGenresStrip();
+        render();
+      }
+    }
+
+    const savedTheme = localStorage.getItem("catalogo-theme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(savedTheme ? savedTheme === "dark" : prefersDark);
+
+    dom.themeToggleBtn.addEventListener("click", () => {
+      const isDarkNow = document.documentElement.classList.contains("dark");
+      applyTheme(!isDarkNow);
+    });
+
+    // Utility testo
+    function normalizeText(str) {
+      return String(str ?? "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Caricamento dati
+    async function loadCatalog() {
+      try {
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: "GET",
+          redirect: "follow"
+        });
+
+        if (!response.ok) {
+          throw new Error(`Errore HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        if (data && data.ok === false) {
+          throw new Error(data.errore || "Errore restituito da Google Apps Script.");
+        }
+
+        const listaLibri = Array.isArray(data) ? data : (data.libri || []);
+        initializeData(listaLibri);
+      } catch (err) {
+        dom.errorBanner.style.display = "block";
+        dom.errorBanner.textContent = `Impossibile caricare il catalogo: ${err.message}`;
+        dom.booksTableBody.innerHTML = `
+          <tr>
+            <td colspan="5">
+              <div class="state-box">Nessun dato disponibile. Verifica l'URL della Web App e i permessi di accesso.</div>
+            </td>
+          </tr>
+        `;
+        dom.statsPill.textContent = "Errore di caricamento";
+      }
+    }
+
+    function initializeData(rawBooks) {
+      state.books = rawBooks.map((item) => ({
+        id: item.id,
+        autore: String(item.autore ?? "").trim(),
+        titolo: String(item.titolo ?? "").trim(),
+        casa_editrice: String(item.casa_editrice ?? "").trim(),
+        generi: Array.isArray(item.generi)
+          ? item.generi.map((g) => String(g).trim()).filter(Boolean)
+          : String(item.generi ?? "").split(",").map((g) => g.trim()).filter(Boolean)
+      }));
+
+      // Estrae tutti i generi unici ordinati alfabeticamente
+      const genresSet = new Set();
+      state.books.forEach((b) => b.generi.forEach((g) => genresSet.add(g)));
+      state.allGenres = Array.from(genresSet).sort((a, b) =>
+        a.localeCompare(b, "it", { sensitivity: "base" })
+      );
+
+      populatePublishersDropdown();
+      renderGenrePicker();
+      renderActiveGenresStrip();
+      render();
+    }
+
+    function populatePublishersDropdown() {
+      const publishers = Array.from(
+        new Set(state.books.map((b) => b.casa_editrice).filter((p) => p.length > 0))
+      ).sort((a, b) => a.localeCompare(b, "it", { sensitivity: "base" }));
+
+      dom.publisherSelect.innerHTML = `<option value="">Tutte le case editrici (${publishers.length})</option>`;
+      publishers.forEach((pub) => {
+        const option = document.createElement("option");
+        option.value = pub;
+        option.textContent = pub;
+        dom.publisherSelect.appendChild(option);
+      });
+    }
+
+    // Renderizza la lista colorata dei generi dentro il pannello a scomparsa
+    function renderGenrePicker() {
+      const filterTxt = normalizeText(state.genreSearchQuery);
+      const matchingGenres = state.allGenres.filter((g) =>
+        normalizeText(g).includes(filterTxt)
+      );
+
+      if (matchingGenres.length === 0) {
+        dom.genrePillsContainer.innerHTML = `<span style="color:var(--text-muted);font-size:0.85rem;">Nessun genere corrisponde a "${escapeHtml(state.genreSearchQuery)}"</span>`;
+        return;
+      }
+
+      dom.genrePillsContainer.innerHTML = matchingGenres
+        .map((genere) => {
+          const isSelected = state.selectedGenres.has(genere);
+          return `
+            <button
+              type="button"
+              class="badge badge-picker ${isSelected ? "selected" : ""}"
+              style="${getBadgeStyle(genere)}"
+              data-genre="${escapeHtml(genere)}"
+              aria-pressed="${isSelected}"
+            >
+              ${isSelected ? "<span>✓</span>" : ""}
+              <span>${escapeHtml(genere)}</span>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    // Renderizza i tag attivi fuori dal dropdown per rimuoverli al volo
+    function renderActiveGenresStrip() {
+      const count = state.selectedGenres.size;
+      if (count > 0) {
+        dom.genreCountChip.style.display = "inline-block";
+        dom.genreCountChip.textContent = count;
+      } else {
+        dom.genreCountChip.style.display = "none";
+      }
+
+      if (count === 0) {
+        dom.activeGenresStrip.innerHTML = `<span style="font-size: 0.84rem; color: var(--text-muted);">Nessun genere selezionato (${state.allGenres.length} disponibili)</span>`;
+        return;
+      }
+
+      const sortedSelected = Array.from(state.selectedGenres).sort((a, b) =>
+        a.localeCompare(b, "it", { sensitivity: "base" })
+      );
+
+      dom.activeGenresStrip.innerHTML = sortedSelected
+        .map(
+          (g) => `
+          <span
+            class="badge badge-active-chip"
+            style="${getBadgeStyle(g)}"
+            data-genre="${escapeHtml(g)}"
+            title="Clicca per rimuovere"
+          >
+            <span>${escapeHtml(g)}</span>
+            <span style="opacity:0.75;font-weight:700;">✕</span>
+          </span>
+        `
+        )
+        .join("");
+    }
+
+    function toggleGenre(genere) {
+      if (state.selectedGenres.has(genere)) {
+        state.selectedGenres.delete(genere);
+      } else {
+        state.selectedGenres.add(genere);
+      }
+      renderGenrePicker();
+      renderActiveGenresStrip();
+      render();
+    }
+
+    // Apertura/chiusura popover generi
+    function setGenrePopoverOpen(open) {
+      state.isGenrePopoverOpen = open;
+      dom.genrePopover.classList.toggle("open", open);
+      dom.genreTriggerBtn.classList.toggle("open", open);
+      dom.genreTriggerBtn.setAttribute("aria-expanded", String(open));
+      if (open) {
+        dom.genreSearchInput.focus();
+      }
+    }
+
+    dom.genreTriggerBtn.addEventListener("click", () => {
+      setGenrePopoverOpen(!state.isGenrePopoverOpen);
+    });
+
+    dom.closePopoverBtn.addEventListener("click", () => {
+      setGenrePopoverOpen(false);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (state.isGenrePopoverOpen && !dom.genreDropdownWrapper.contains(e.target)) {
+        setGenrePopoverOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && state.isGenrePopoverOpen) {
+        setGenrePopoverOpen(false);
+      }
+    });
+
+    // Filtra e ordina i libri
+    function getFilteredAndSortedBooks() {
+      const query = normalizeText(state.searchQuery);
+      const selectedPub = state.selectedPublisher;
+      const selectedGenresArr = Array.from(state.selectedGenres);
+
+      const filtered = state.books.filter((book) => {
+        if (query) {
+          const matchTitle = normalizeText(book.titolo).includes(query);
+          const matchAuthor = normalizeText(book.autore).includes(query);
+          if (!matchTitle && !matchAuthor) return false;
+        }
+
+        if (selectedPub && book.casa_editrice !== selectedPub) {
+          return false;
+        }
+
+        if (selectedGenresArr.length > 0) {
+          if (state.genreMatchMode === "AND") {
+            if (!selectedGenresArr.every((g) => book.generi.includes(g))) return false;
+          } else {
+            if (!selectedGenresArr.some((g) => book.generi.includes(g))) return false;
+          }
+        }
+
+        return true;
+      });
+
+      const col = state.sortColumn;
+      const dir = state.sortDirection === "asc" ? 1 : -1;
+
+      return filtered.sort((a, b) => {
+        if (col === "id") {
+          const numA = Number(a.id);
+          const numB = Number(b.id);
+          if (!Number.isNaN(numA) && !Number.isNaN(numB)) {
+            return (numA - numB) * dir;
+          }
+        }
+
+        const valA = String(a[col] ?? "");
+        const valB = String(b[col] ?? "");
+        return valA.localeCompare(valB, "it", { sensitivity: "base", numeric: true }) * dir;
+      });
+    }
+
+    function render() {
+      const visibleBooks = getFilteredAndSortedBooks();
+
+      dom.statsPill.innerHTML = `Visualizzati <strong>${visibleBooks.length}</strong> su <strong>${state.books.length}</strong> libri`;
+
+      dom.clearSearchBtn.style.display = state.searchQuery ? "inline-flex" : "none";
+      const hasActiveFilters =
+        state.searchQuery.trim() !== "" ||
+        state.selectedPublisher !== "" ||
+        state.selectedGenres.size > 0;
+      dom.resetFiltersBtn.disabled = !hasActiveFilters;
+
+      dom.sortableHeaders.forEach((th) => {
+        const col = th.dataset.sort;
+        const icon = document.getElementById(`sort-icon-${col}`);
+        if (col === state.sortColumn) {
+          th.classList.add("active-sort");
+          icon.textContent = state.sortDirection === "asc" ? "▲" : "▼";
+        } else {
+          th.classList.remove("active-sort");
+          icon.textContent = "⇅";
+        }
+      });
+
+      if (visibleBooks.length === 0) {
+        dom.booksTableBody.innerHTML = `
+          <tr>
+            <td colspan="5">
+              <div class="state-box">
+                <strong>Nessun libro trovato</strong>
+                <div style="margin-top:0.35rem;font-size:0.875rem;">Prova a modificare il testo cercato o a rimuovere qualche filtro.</div>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      dom.booksTableBody.innerHTML = visibleBooks
+        .map((book) => {
+          const genresHtml = book.generi.length
+            ? book.generi
+                .map((g) => {
+                  const isSelected = state.selectedGenres.has(g);
+                  return `<span
+                    class="badge badge-table ${isSelected ? "selected" : ""}"
+                    style="${getBadgeStyle(g)}"
+                    data-genre="${escapeHtml(g)}"
+                    title="Clicca per filtrare: ${escapeHtml(g)}"
+                  >${escapeHtml(g)}</span>`;
+                })
+                .join("")
+            : `<span style="color:var(--text-muted);font-size:0.8rem;">—</span>`;
+
+          const publisherHtml = book.casa_editrice
+            ? `<span class="publisher-pill">${escapeHtml(book.casa_editrice)}</span>`
+            : `<span style="color:var(--text-muted);">—</span>`;
+
+          return `
+            <tr>
+              <td class="col-id">#${escapeHtml(book.id)}</td>
+              <td class="col-title">${escapeHtml(book.titolo)}</td>
+              <td class="col-author">${escapeHtml(book.autore)}</td>
+              <td class="col-publisher">${publisherHtml}</td>
+              <td class="col-genres"><div class="genres-cell-wrap">${genresHtml}</div></td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    // Event Listeners
+    dom.searchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      render();
+    });
+
+    dom.clearSearchBtn.addEventListener("click", () => {
+      state.searchQuery = "";
+      dom.searchInput.value = "";
+      dom.searchInput.focus();
+      render();
+    });
+
+    dom.publisherSelect.addEventListener("change", (e) => {
+      state.selectedPublisher = e.target.value;
+      render();
+    });
+
+    dom.genreSearchInput.addEventListener("input", (e) => {
+      state.genreSearchQuery = e.target.value;
+      renderGenrePicker();
+    });
+
+    dom.genreMatchMode.addEventListener("change", (e) => {
+      state.genreMatchMode = e.target.value;
+      render();
+    });
+
+    dom.resetFiltersBtn.addEventListener("click", () => {
+      state.searchQuery = "";
+      state.genreSearchQuery = "";
+      state.selectedPublisher = "";
+      state.selectedGenres.clear();
+      dom.searchInput.value = "";
+      dom.genreSearchInput.value = "";
+      dom.publisherSelect.value = "";
+      renderGenrePicker();
+      renderActiveGenresStrip();
+      render();
+    });
+
+    dom.genrePillsContainer.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-genre]");
+      if (!btn) return;
+      toggleGenre(btn.dataset.genre);
+    });
+
+    dom.activeGenresStrip.addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-genre]");
+      if (!chip) return;
+      toggleGenre(chip.dataset.genre);
+    });
+
+    dom.booksTableBody.addEventListener("click", (e) => {
+      const badge = e.target.closest(".badge-table[data-genre]");
+      if (!badge) return;
+      toggleGenre(badge.dataset.genre);
+    });
+
+    dom.sortableHeaders.forEach((th) => {
+      th.addEventListener("click", () => {
+        const clickedCol = th.dataset.sort;
+        if (state.sortColumn === clickedCol) {
+          state.sortDirection = state.sortDirection === "asc" ? "desc" : "asc";
+        } else {
+          state.sortColumn = clickedCol;
+          state.sortDirection = "asc";
+        }
+        render();
+      });
+    });
+
+    loadCatalog();
+  </script>
+</body>
+</html>

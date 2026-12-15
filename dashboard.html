@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Catalogo — IoLeggoPerchè Spadafora</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --row-even: #e9eff6;
+      --row-hover: #dbeafe;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --ok: #15803d;
+      --ok-bg: rgba(21, 128, 61, 0.12);
+      --warn: #b45309;
+      --warn-bg: rgba(217, 119, 6, 0.14);
+      --err: #b91c1c;
+      --err-bg: rgba(220, 38, 38, 0.14);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-pill: 9999px;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #19243d;
+      --row-even: #1e293b;
+      --row-hover: #293852;
+      --border: #24324d;
+      --border-strong: #334463;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --ok: #4ade80;
+      --ok-bg: rgba(74, 222, 128, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.15);
+      --err: #f87171;
+      --err-bg: rgba(248, 113, 113, 0.15);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 20px -4px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .header-title h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .header-title p {
+      margin: 0.2rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-refresh {
+      height: 38px;
+      padding: 0 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .btn-refresh:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.38rem 0.75rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      user-select: none;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .switch-track {
+      position: relative;
+      width: 38px;
+      height: 20px;
+      background: var(--border-strong);
+      border-radius: var(--radius-pill);
+      transition: background-color 0.2s ease;
+    }
+
+    html.dark .switch-track {
+      background: var(--primary);
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    html.dark .switch-thumb {
+      transform: translateX(18px);
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin: 0.25rem 0 0.15rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Layout Dashboard */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 980px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .panel-full {
+      grid-column: 1 / -1;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .panel-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Barre statistiche */
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 170px 1fr 95px;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 560px) {
+      .bar-row {
+        grid-template-columns: 120px 1fr 82px;
+        gap: 0.5rem;
+        font-size: 0.82rem;
+      }
+    }
+
+    .bar-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+
+    .bar-track {
+      height: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .bar-metric {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Generi con badge colorati e barra quota su libri */
+    .genre-stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+
+    .genre-stat-row {
+      display: grid;
+      grid-template-columns: auto 1fr 110px;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--badge-bd);
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      white-space: nowrap;
+    }
+
+    /* Tag multiplicity & pairs */
+    .multi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 560px) {
+      .multi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .multi-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .multi-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .multi-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .pair-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .pair-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+    }
+
+    .pair-tags {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .pair-count {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Anomalie */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .status-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .status-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      padding: 0.7rem 0.85rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.7rem 0.85rem;
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--row-even);
+    }
+
+    tbody tr:hover {
+      background-color: var(--row-hover);
+    }
+
+    .issue-tag {
+      display: inline-block;
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--err-bg);
+      color: var(--err);
+      margin: 0.1rem 0.2rem 0.1rem 0;
+    }
+
+    .warn-tag {
+      display: inline-block;
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--warn-bg);
+      color: var(--warn);
+      margin: 0.1rem 0.2rem 0.1rem 0;
+    }
+
+    .loading-box {
+      padding: 3rem 1rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin: 0 auto 0.85rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-title">
+        <h1>Dashboard — Catalogo IoLeggoPerchè Spadafora</h1>
+        <p>Analisi su volumi distinti, case editrici, generi sovrapposti e qualità dei dati</p>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-refresh" id="refreshBtn">↻ Aggiorna dati</button>
+        <button type="button" class="theme-switch" id="themeToggleBtn" aria-label="Cambia tema">
+          <span id="themeIcon">☀️</span>
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span id="themeLabel">Giorno</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="mainContent">
+      <div class="panel">
+        <div class="loading-box">
+          <div class="spinner"></div>
+          <div>Caricamento e calcolo statistiche dal catalogo...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5mySZL0nMZUuCYb3Wj9mD-UkxLRWuHueZjh9AE6ZMfjHDIyzgpoUaYh-S_yGCSKbR/exec";
+
+    const BADGE_PALETTE = [
+      { light: { bg: "#eff6ff", fg: "#1d4ed8", bd: "#bfdbfe" }, dark: { bg: "#172554", fg: "#93c5fd", bd: "#1e40af" } },
+      { light: { bg: "#f0fdf4", fg: "#15803d", bd: "#bbf7d0" }, dark: { bg: "#052e16", fg: "#86efac", bd: "#166534" } },
+      { light: { bg: "#fefce8", fg: "#a16207", bd: "#fef08a" }, dark: { bg: "#422006", fg: "#fde047", bd: "#854d0e" } },
+      { light: { bg: "#faf5ff", fg: "#7e22ce", bd: "#e9d5ff" }, dark: { bg: "#3b0764", fg: "#d8b4fe", bd: "#6b21a8" } },
+      { light: { bg: "#fff1f2", fg: "#be123c", bd: "#fecdd3" }, dark: { bg: "#4c0519", fg: "#fda4af", bd: "#9f1239" } },
+      { light: { bg: "#f0fdfa", fg: "#0f766e", bd: "#99f6e4" }, dark: { bg: "#042f2e", fg: "#5eead4", bd: "#115e59" } },
+      { light: { bg: "#fff7ed", fg: "#c2410c", bd: "#fed7aa" }, dark: { bg: "#431407", fg: "#fdba74", bd: "#9a3412" } },
+      { light: { bg: "#eef2ff", fg: "#4338ca", bd: "#c7d2fe" }, dark: { bg: "#1e1b4b", fg: "#a5b4fc", bd: "#3730a3" } },
+      { light: { bg: "#fdf4ff", fg: "#a21caf", bd: "#f5d0fe" }, dark: { bg: "#4a044e", fg: "#f0abfc", bd: "#86198f" } },
+      { light: { bg: "#ecfeff", fg: "#0e7490", bd: "#a5f3fc" }, dark: { bg: "#083344", fg: "#67e8f9", bd: "#155e75" } }
+    ];
+
+    let cachedBooks = null;
+
+    const themeBtn = document.getElementById("themeToggleBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+    const mainContent = document.getElementById("mainContent");
+    const refreshBtn = document.getElementById("refreshBtn");
+
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle("dark", dark);
+      themeIcon.textContent = dark ? "🌙" : "☀️";
+      themeLabel.textContent = dark ? "Notte" : "Giorno";
+      localStorage.setItem("catalogo-theme", dark ? "dark" : "light");
+      if (cachedBooks) {
+        renderDashboard(cachedBooks);
+      }
+    }
+
+    const savedTheme = localStorage.getItem("catalogo-theme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(savedTheme ? savedTheme === "dark" : prefersDark);
+
+    themeBtn.addEventListener("click", () => {
+      applyTheme(!document.documentElement.classList.contains("dark"));
+    });
+
+    refreshBtn.addEventListener("click", () => {
+      loadAndRender();
+    });
+
+    function getBadgeStyle(genere) {
+      let hash = 0;
+      for (let i = 0; i < genere.length; i++) {
+        hash = genere.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      const entry = BADGE_PALETTE[Math.abs(hash) % BADGE_PALETTE.length];
+      const isDark = document.documentElement.classList.contains("dark");
+      const c = isDark ? entry.dark : entry.light;
+      return `--badge-bg:${c.bg}; --badge-fg:${c.fg}; --badge-bd:${c.bd};`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatPct(part, total) {
+      if (!total || total <= 0) return "0.0%";
+      return `${((part / total) * 100).toFixed(1)}%`;
+    }
+
+    async function loadAndRender() {
+      mainContent.innerHTML = `
+        <div class="panel">
+          <div class="loading-box">
+            <div class="spinner"></div>
+            <div>Aggiornamento dati in corso...</div>
+          </div>
+        </div>
+      `;
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, { method: "GET", redirect: "follow" });
+        if (!res.ok) throw new Error(`Errore HTTP ${res.status}`);
+        const data = await res.json();
+        if (data && data.ok === false) throw new Error(data.errore || "Errore Web App");
+
+        const rawList = Array.isArray(data) ? data : (data.libri || []);
+        cachedBooks = rawList.map((item, idx) => ({
+          _rowIndex: idx + 2,
+          id: item.id,
+          autore: String(item.autore ?? "").trim(),
+          titolo: String(item.titolo ?? "").trim(),
+          casa_editrice: String(item.casa_editrice ?? "").trim(),
+          generi: Array.isArray(item.generi)
+            ? item.generi.map((g) => String(g).trim()).filter(Boolean)
+            : String(item.generi ?? "").split(",").map((g) => g.trim()).filter(Boolean)
+        }));
+
+        renderDashboard(cachedBooks);
+      } catch (err) {
+        mainContent.innerHTML = `
+          <div class="panel">
+            <div class="loading-box" style="color: var(--err);">
+              <strong>Errore nel caricamento dati:</strong> ${escapeHtml(err.message)}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function computeAnalytics(books) {
+      const totalBooks = books.length;
+
+      // 1. Top 10 Case Editrici per volumi distinti
+      const pubCounts = new Map();
+      books.forEach((b) => {
+        if (b.casa_editrice) {
+          pubCounts.set(b.casa_editrice, (pubCounts.get(b.casa_editrice) || 0) + 1);
+        }
+      });
+
+      const sortedPublishers = Array.from(pubCounts.entries()).sort((a, b) => {
+        if (b[1] !== a[1]) return b[1] - a[1];
+        return a[0].localeCompare(b[0], "it", { sensitivity: "base" });
+      });
+
+      const top10Publishers = sortedPublishers.slice(0, 10);
+      const singleBookPublishersCount = sortedPublishers.filter(([, count]) => count === 1).length;
+
+      // 2. Generi: quota sul totale dei libri (% libri che contengono quel genere)
+      const genreBookCounts = new Map();
+      let totalTagAssignments = 0;
+
+      // Multiplicità tag per libro
+      const multiplicity = { zero: 0, one: 0, two: 0, threePlus: 0 };
+
+      // Co-occorrenze coppie di generi
+      const pairCounts = new Map();
+
+      books.forEach((b) => {
+        const uniqueBookGenres = Array.from(new Set(b.generi));
+        const gCount = uniqueBookGenres.length;
+        totalTagAssignments += gCount;
+
+        if (gCount === 0) multiplicity.zero++;
+        else if (gCount === 1) multiplicity.one++;
+        else if (gCount === 2) multiplicity.two++;
+        else multiplicity.threePlus++;
+
+        uniqueBookGenres.forEach((g) => {
+          genreBookCounts.set(g, (genreBookCounts.get(g) || 0) + 1);
+        });
+
+        // Coppie ordinate alfabeticamente
+        const sortedG = [...uniqueBookGenres].sort((a, b) =>
+          a.localeCompare(b, "it", { sensitivity: "base" })
+        );
+        for (let i = 0; i < sortedG.length; i++) {
+          for (let j = i + 1; j < sortedG.length; j++) {
+            const key = `${sortedG[i]} || ${sortedG[j]}`;
+            pairCounts.set(key, (pairCounts.get(key) || 0) + 1);
+          }
+        }
+      });
+
+      const genreStats = Array.from(genreBookCounts.entries())
+        .map(([genre, count]) => ({
+          genre,
+          count,
+          pctBooks: totalBooks > 0 ? (count / totalBooks) * 100 : 0
+        }))
+        .sort((a, b) => {
+          if (b.count !== a.count) return b.count - a.count;
+          return a.genre.localeCompare(b.genre, "it", { sensitivity: "base" });
+        });
+
+      const topPairs = Array.from(pairCounts.entries())
+        .map(([key, count]) => {
+          const [g1, g2] = key.split(" || ");
+          return { g1, g2, count };
+        })
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 8);
+
+      // 3. Controllo Anomalie / Dati mancanti o sospetti
+      const idMap = new Map();
+      books.forEach((b) => {
+        const idKey = String(b.id ?? "").trim();
+        if (idKey !== "") {
+          idMap.set(idKey, (idMap.get(idKey) || 0) + 1);
+        }
+      });
+
+      // Rileva varianti di case/spazi su generi o editori (es. "Giallo" vs "giallo")
+      const lowerGenreVariants = new Map();
+      genreStats.forEach(({ genre }) => {
+        const norm = genre.toLowerCase().replace(/\s+/g, " ").trim();
+        if (!lowerGenreVariants.has(norm)) lowerGenreVariants.set(norm, []);
+        lowerGenreVariants.get(norm).push(genre);
+      });
+      const duplicateCaseGenres = Array.from(lowerGenreVariants.values()).filter((arr) => arr.length > 1);
+
+      const lowerPubVariants = new Map();
+      sortedPublishers.forEach(([pub]) => {
+        const norm = pub.toLowerCase().replace(/\s+/g, " ").trim();
+        if (!lowerPubVariants.has(norm)) lowerPubVariants.set(norm, []);
+        lowerPubVariants.get(norm).push(pub);
+      });
+      const duplicateCasePubs = Array.from(lowerPubVariants.values()).filter((arr) => arr.length > 1);
+
+      const rowAnomalies = [];
+      books.forEach((b) => {
+        const errors = [];
+        const warnings = [];
+
+        const idRaw = b.id;
+        const idNum = Number(idRaw);
+        if (idRaw === "" || idRaw === null || idRaw === undefined) {
+          errors.push("ID mancante");
+        } else if (Number.isNaN(idNum) || !Number.isFinite(idNum)) {
+          errors.push(`ID non numerico ("${idRaw}")`);
+        } else if (idMap.get(String(idRaw).trim()) > 1) {
+          warnings.push(`ID duplicato (${idRaw})`);
+        }
+
+        if (!b.titolo) errors.push("Titolo mancante");
+        if (!b.autore) errors.push("Autore mancante");
+        if (!b.casa_editrice) warnings.push("Casa editrice mancante");
+        if (b.generi.length === 0) warnings.push("Nessun genere");
+
+        // Controllo tag sospetti (es. troppo corti o contenenti caratteri strani / doppie virgole)
+        const hasDupTag = b.generi.length !== new Set(b.generi.map((x) => x.toLowerCase())).size;
+        if (hasDupTag) warnings.push("Tag duplicato sullo stesso libro");
+
+        if (errors.length > 0 || warnings.length > 0) {
+          rowAnomalies.push({
+            row: b._rowIndex,
+            id: b.id,
+            titolo: b.titolo || "(senza titolo)",
+            autore: b.autore || "(senza autore)",
+            errors,
+            warnings
+          });
+        }
+      });
+
+      return {
+        totalBooks,
+        distinctPublishersCount: sortedPublishers.length,
+        singleBookPublishersCount,
+        distinctGenresCount: genreStats.length,
+        totalTagAssignments,
+        top10Publishers,
+        genreStats,
+        multiplicity,
+        topPairs,
+        rowAnomalies,
+        duplicateCaseGenres,
+        duplicateCasePubs
+      };
+    }
+
+    function renderDashboard(books) {
+      const s = computeAnalytics(books);
+      const maxTop10PubCount = s.top10Publishers.length > 0 ? s.top10Publishers[0][1] : 1;
+
+      const top10Html = s.top10Publishers.length
+        ? s.top10Publishers
+            .map(([pub, count], idx) => {
+              const widthPct = (count / maxTop10PubCount) * 100;
+              return `
+                <div class="bar-row">
+                  <div class="bar-label" title="#${idx + 1} ${escapeHtml(pub)}">#${idx + 1} ${escapeHtml(pub)}</div>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width:${widthPct.toFixed(1)}%"></div>
+                  </div>
+                  <div class="bar-metric">${count} (${formatPct(count, s.totalBooks)})</div>
+                </div>
+              `;
+            })
+            .join("")
+        : `<div class="panel-note">Nessuna casa editrice presente.</div>`;
+
+      const genresHtml = s.genreStats.length
+        ? s.genreStats
+            .map((g) => `
+              <div class="genre-stat-row">
+                <span class="badge" style="${getBadgeStyle(g.genre)}">${escapeHtml(g.genre)}</span>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:${Math.min(g.pctBooks, 100).toFixed(1)}%"></div>
+                </div>
+                <div class="bar-metric">${g.pctBooks.toFixed(1)}% (${g.count})</div>
+              </div>
+            `)
+            .join("")
+        : `<div class="panel-note">Nessun genere registrato.</div>`;
+
+      const pairsHtml = s.topPairs.length
+        ? s.topPairs
+            .map((p) => `
+              <div class="pair-item">
+                <div class="pair-tags">
+                  <span class="badge" style="${getBadgeStyle(p.g1)}">${escapeHtml(p.g1)}</span>
+                  <span style="color:var(--text-muted);font-weight:700;">+</span>
+                  <span class="badge" style="${getBadgeStyle(p.g2)}">${escapeHtml(p.g2)}</span>
+                </div>
+                <div class="pair-count">${p.count} ${p.count === 1 ? "libro" : "libri"}</div>
+              </div>
+            `)
+            .join("")
+        : `<div class="panel-note">Nessuna coppia di generi ricorrente (servono libri con almeno 2 tag).</div>`;
+
+      // Tabella anomalie righe + avvisi varianti maiuscole
+      let variantsNotice = "";
+      if (s.duplicateCaseGenres.length > 0 || s.duplicateCasePubs.length > 0) {
+        const gVarText = s.duplicateCaseGenres.map((arr) => `[${arr.join(" / ")}]`).join(", ");
+        const pVarText = s.duplicateCasePubs.map((arr) => `[${arr.join(" / ")}]`).join(", ");
+        variantsNotice = `
+          <div style="padding:0.7rem 0.9rem;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:0.84rem;">
+            <strong>Possibili varianti di formattazione (maiuscole/spazi):</strong>
+            ${s.duplicateCaseGenres.length ? `<div style="margin-top:0.25rem;">Generi: ${escapeHtml(gVarText)}</div>` : ""}
+            ${s.duplicateCasePubs.length ? `<div style="margin-top:0.25rem;">Case editrici: ${escapeHtml(pVarText)}</div>` : ""}
+          </div>
+        `;
+      }
+
+      const anomaliesTableHtml = s.rowAnomalies.length
+        ? `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Riga foglio</th>
+                  <th>ID</th>
+                  <th>Titolo</th>
+                  <th>Autore</th>
+                  <th>Segnalazioni</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${s.rowAnomalies
+                  .map((a) => {
+                    const tags = [
+                      ...a.errors.map((e) => `<span class="issue-tag">Errore: ${escapeHtml(e)}</span>`),
+                      ...a.warnings.map((w) => `<span class="warn-tag">Avviso: ${escapeHtml(w)}</span>`)
+                    ].join("");
+                    return `
+                      <tr>
+                        <td><strong>#${a.row}</strong></td>
+                        <td>${escapeHtml(a.id ?? "—")}</td>
+                        <td>${escapeHtml(a.titolo)}</td>
+                        <td>${escapeHtml(a.autore)}</td>
+                        <td>${tags}</td>
+                      </tr>
+                    `;
+                  })
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `
+        : `<div class="panel-note">Nessuna anomalia rilevata sulle righe del foglio.</div>`;
+
+      const totalIssuesCount = s.rowAnomalies.length + s.duplicateCaseGenres.length + s.duplicateCasePubs.length;
+
+      mainContent.innerHTML = `
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Volumi distinti</div>
+            <div class="kpi-value">${s.totalBooks}</div>
+            <div class="kpi-sub">Righe valide nel catalogo</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Case editrici</div>
+            <div class="kpi-value">${s.distinctPublishersCount}</div>
+            <div class="kpi-sub">${s.singleBookPublishersCount} con 1 solo libro</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Generi unici</div>
+            <div class="kpi-value">${s.distinctGenresCount}</div>
+            <div class="kpi-sub">${s.totalTagAssignments} assegnazioni tag totali</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Controllo anomalie</div>
+            <div class="kpi-value">${totalIssuesCount}</div>
+            <div class="kpi-sub">${s.rowAnomalies.length} righe da verificare</div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <!-- Top 10 Case Editrici -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Top 10 Case Editrici (volumi distinti)</h2>
+              <span class="panel-note">% calcolata su ${s.totalBooks} libri</span>
+            </div>
+            <div class="bar-list">${top10Html}</div>
+          </div>
+
+          <!-- Percentuale Generi su totale libri -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Generi — Quota sul totale libri</h2>
+              <span class="panel-note">Sovrapposti: la somma supera il 100%</span>
+            </div>
+            <div class="genre-stat-list">${genresHtml}</div>
+          </div>
+
+          <!-- Tag per libro & Co-occorrenze -->
+          <div class="panel panel-full">
+            <div class="panel-header">
+              <h2 class="panel-title">Distribuzione Tag per Libro & Coppie più Frequenti</h2>
+              <span class="panel-note">Come si combinano i generi sullo stesso volume</span>
+            </div>
+
+            <div class="multi-grid">
+              <div class="multi-box">
+                <div class="multi-num">${s.multiplicity.zero}</div>
+                <div class="multi-desc">0 generi (${formatPct(s.multiplicity.zero, s.totalBooks)})</div>
+              </div>
+              <div class="multi-box">
+                <div class="multi-num">${s.multiplicity.one}</div>
+                <div class="multi-desc">1 genere (${formatPct(s.multiplicity.one, s.totalBooks)})</div>
+              </div>
+              <div class="multi-box">
+                <div class="multi-num">${s.multiplicity.two}</div>
+                <div class="multi-desc">2 generi (${formatPct(s.multiplicity.two, s.totalBooks)})</div>
+              </div>
+              <div class="multi-box">
+                <div class="multi-num">${s.multiplicity.threePlus}</div>
+                <div class="multi-desc">3+ generi (${formatPct(s.multiplicity.threePlus, s.totalBooks)})</div>
+              </div>
+            </div>
+
+            <div style="margin-top:0.5rem;">
+              <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);margin-bottom:0.4rem;">
+                Top coppie di generi sullo stesso libro
+              </div>
+              <div class="pair-list">${pairsHtml}</div>
+            </div>
+          </div>
+
+          <!-- Anomalie e completezza dati -->
+          <div class="panel panel-full">
+            <div class="panel-header">
+              <h2 class="panel-title">Anomalie e Completezza Dati</h2>
+              <span class="status-pill ${totalIssuesCount === 0 ? "status-ok" : "status-warn"}">
+                ${totalIssuesCount === 0 ? "✓ Dati puliti" : `⚠ ${totalIssuesCount} segnalazioni`}
+              </span>
+            </div>
+            ${variantsNotice}
+            ${anomaliesTableHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    loadAndRender();
+  </script>
+</body>
+</html>
